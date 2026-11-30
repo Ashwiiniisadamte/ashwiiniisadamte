@@ -507,7 +507,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
  <div class="rz-bar"><b>Resume</b>
   <a class="btn" id="rzdl" href="Ashwiinii_Sadamte_Resume.pdf" download="Ashwiinii_Sadamte_Resume.pdf">Download PDF</a>
   <button class="rz-x" type="button" id="rzx" aria-label="Close resume">&times;</button></div>
- <div class="rz-doc" data-lenis-prevent><img src="resume-p1.webp" alt="Resume page 1" width="1240" height="1754" loading="lazy"><img src="resume-p2.webp" alt="Resume page 2" width="1240" height="1754" loading="lazy"></div>
+ <div class="rz-doc" data-lenis-prevent><img src="resume-p1.webp" alt="Resume page 1" width="1240" height="1755" loading="lazy"><img src="resume-p2.webp" alt="Resume page 2" width="1240" height="1755" loading="lazy"></div>
 </div>
 <footer class="credits" data-scene="Footer">
  <div class="fin">
@@ -574,8 +574,12 @@ const work=[
  yt('PllxMi0H6Bo','The savings superhero','AI animated short','film','What if saving money made you a superhero?','40 views'),
  {t:'The Enchanted Seed',tag:'AI animation',k:'film',p:'be',u:'https://www.behance.net/gallery/186418469/The-Enchanted-Seed-AI-Animation-Video',img:'thumbs/bp-186418469.webp',d:'A short animated fable, made end to end with AI.',stat:'Behance'},
  {t:'The Lion and the Mouse',tag:'AI kids story',k:'film',p:'be',u:'https://www.behance.net/gallery/232608799/The-Lion-and-the-Mouse-',img:'thumbs/bp-232608799.webp',d:'A classic fable retold in Hindi for young viewers.',stat:'Behance'},
- {t:'Auto driver fraud story',tag:'AI UGC ad · Hindi',k:'client drama',p:'dr',u:'https://drive.google.com/file/d/1zI6HD-LdY3mKc8fuZDT_BXAuRTyL6-N3/view',img:'thumbs/dr-film-a.webp',big:'FILM\nA',d:'One scam call wipes out five months of savings before his father\'s surgery. A comeback story in Hindi.',stat:'1:27'},
- {t:'Street vendor loan story',tag:'AI UGC ad · Hindi',k:'client drama',p:'dr',u:'https://drive.google.com/file/d/1hvXT3p1jXG7Ia4Iap7JprPi3N44SBJYy/view',img:'thumbs/dr-film-b.webp',big:'FILM\nB',d:'A vegetable seller\'s 18-month loan struggle, solved in 10 days. Story-led ad in Hindi.',stat:'1:35'}
+ {t:'Delhi 1999',tag:'True-crime AI microdrama · Ep 1',k:'drama film',p:'dr',u:'https://drive.google.com/file/d/1Ja0pd0ggS2bdrwyI3efxzORXKfJ95_fC/view',img:'thumbs/dr-truecrime.webp',big:'DELHI\n1999',d:'A rainy night, a party and one gunshot. A true-crime story told as a Hindi AI microdrama.',stat:'1:09'},
+ {t:'Auto driver money app ad',tag:'AI UGC ad · Hindi',k:'ad client',p:'dr',u:'https://drive.google.com/file/d/1tYW6wvfSsqS5jfSVJAeHj-a9U7XEQ8XF/view',img:'thumbs/dr-auto-app.webp',big:'AUTO\nSTORY',d:'An everyday auto driver, his daily money worries and the app that sorts them out.',stat:'0:51'},
+ {t:'Pyaar ya dhokha?',tag:'AI romance microdrama',k:'drama',p:'dr',u:'https://drive.google.com/file/d/1J4acM815cAWy-hHKmxkLEi49jATgVF4m/view',img:'thumbs/dr-rooftop.webp',big:'PYAAR\nYA DHOKHA',d:'One night on a city rooftop changes everything for a couple. A short romance drama.',stat:'0:46'},
+ {t:'Four Hours',tag:'AI microdrama · Thriller',k:'drama film',p:'dr',u:'https://drive.google.com/file/d/1IRDA-zhWMJvQXVjz_9plaREyXcDqf_b2/view',img:'thumbs/dr-four-hours.webp',big:'FOUR\nHOURS',d:'A woman at the top of her career has only four hours to set things right.',stat:'0:46'},
+ {t:'3D animated clinic ad',tag:'3D AI animation · Ad',k:'ad film',p:'dr',u:'https://drive.google.com/file/d/1nIJyBaYksFSohsEet_KmPdNpciA_86Dv/view',img:'thumbs/dr-3d-clinic.webp',big:'DARR NAHI\nCARE',d:'A Pixar-style healthcare ad: a child\'s first doctor visit, without the fear.',stat:'1:15'},
+ {t:'Fashion brand ad',tag:'AI fashion ad',k:'ad client',p:'dr',u:'https://drive.google.com/file/d/1Sip-4ne4nyyJQfoxirSHSZ4zkDBdJQcA/view',img:'thumbs/dr-fashion.webp',big:'FASHION\nAD',d:'Mirror moments, the perfect fit and confident styling for a women\'s fashion brand.',stat:'0:48'}
 ];
 $('#grid').innerHTML=work.map((w,i)=>`<a class="card" data-k="${w.k}" href="${esc(w.u)}" target="_blank" rel="noopener">
  <div class="poster" style="--pg:${PG[i%PG.length]}">${w.img?`<img src="${esc(w.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
