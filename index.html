@@ -319,11 +319,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 
 /* case studies */
 .cases{background:radial-gradient(45% 40% at 10% 30%,rgba(155,107,255,.14),transparent 70%)}
-.cs{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:clamp(20px,2.6vw,32px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(160deg,rgba(26,36,104,.55),rgba(12,18,64,.4));margin-bottom:22px;align-items:start}
-.cs .th{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:9/14;background:var(--panel);border:1px solid var(--line)}
-.cs .th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.cs{display:grid;grid-template-columns:clamp(240px,22vw,300px) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:clamp(20px,2.6vw,32px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(160deg,rgba(26,36,104,.55),rgba(12,18,64,.4));margin-bottom:22px;align-items:stretch}
+.cs .th{position:relative;display:block;border-radius:18px;overflow:hidden;min-height:360px;background:var(--panel);border:1px solid var(--line)}
+.cs .th::before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(22px) brightness(.55) saturate(1.2)}
+.cs .th img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;display:block;transition:transform .6s}
 .cs .th:hover img{transform:scale(1.04)}
-.cs .th .pl{position:absolute;right:12px;bottom:12px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(120deg,var(--royal),var(--violet))}
+.cs .th .pl{position:absolute;z-index:2;right:12px;bottom:12px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(120deg,var(--royal),var(--violet))}
 .cs .th .pl svg{width:18px;height:18px;fill:#fff;margin-left:3px}
 .cs .no{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--ice);text-transform:uppercase}
 .cs h3{font-size:clamp(24px,2.6vw,34px);margin:10px 0 6px}
@@ -336,7 +337,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .bpo .out p{color:var(--ink)}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tools span{font-size:12.5px;font-weight:600;color:#cdd4ff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
 @media(max-width:900px){.bpo{grid-template-columns:1fr}}
-@media(max-width:620px){.cs{grid-template-columns:1fr}.cs .th{aspect-ratio:16/10}}
+@media(max-width:900px){.cs{grid-template-columns:1fr}.cs .th{min-height:0;aspect-ratio:9/14;width:min(100%,380px)}}
 
 /* mobile: keep every heading inside the screen, even with large phone text */
 h1,h2,h3,.medal p b,.stat b{overflow-wrap:break-word}
@@ -962,7 +963,7 @@ try{
    o:'1.5K+ views on YouTube, with the full ad made without a camera, crew or actor.'}
  ];
  el.innerHTML=CS.map(c=>{const w=work.find(x=>x.t===c.n)||{};return `<article class="cs">
-  <a class="th" href="${w.u||'#work'}" target="_blank" rel="noopener" aria-label="Watch ${esc(c.n)}"><img src="${w.img||''}" alt="" loading="lazy"><span class="pl"><svg><use href="#i-play"/></svg></span></a>
+  <a class="th" style="--bg:url('${w.img||''}')" href="${w.u||'#work'}" target="_blank" rel="noopener" aria-label="Watch ${esc(c.n)}"><img src="${w.img||''}" alt="" loading="lazy"><span class="pl"><svg><use href="#i-play"/></svg></span></a>
   <div><span class="no">${esc(c.no)}</span><h3>${esc(c.n)}</h3><span class="tg">${esc(w.tag||'')}</span>
    <div class="bpo"><div><b><i>1</i>My brief</b><p>${esc(c.b)}</p></div><div><b><i>2</i>Process</b><p>${esc(c.p)}</p><div class="tools">${c.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div><div class="out"><b><i>3</i>Outcome</b><p>${esc(c.o)}</p></div></div>
   </div></article>`}).join('');
