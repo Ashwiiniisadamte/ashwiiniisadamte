@@ -245,7 +245,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .slate-top div{padding:10px 12px;border-right:1px solid rgba(238,241,255,.25)}
 .slate-top div:last-child{border-right:0}
 .slate-top small{display:block;font:500 10.5px/1 var(--mono);color:var(--dim);letter-spacing:.08em;margin-bottom:6px}
-.slate-top b{font:700 15px/1.2 var(--disp);overflow-wrap:anywhere}
+.slate-top b{font:700 15px/1.2 var(--disp);overflow-wrap:break-word}
 .field{display:grid;gap:7px}
 .field label{font-size:14px;font-weight:600;color:var(--mute)}
 .field input,.field select,.field textarea{width:100%;font:16px/1.4 var(--text);color:var(--ink);background:rgba(255,255,255,.04);border:1px solid rgba(170,190,255,.25);border-radius:12px;padding:13px 14px;transition:border-color .2s,background .2s}
@@ -337,6 +337,35 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tools span{font-size:12.5px;font-weight:600;color:#cdd4ff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
 @media(max-width:900px){.bpo{grid-template-columns:1fr}}
 @media(max-width:620px){.cs{grid-template-columns:1fr}.cs .th{aspect-ratio:16/10}}
+
+/* mobile: keep every heading inside the screen, even with large phone text */
+h1,h2,h3,.medal p b,.stat b{overflow-wrap:break-word}
+@media(max-width:620px){
+ .meta h3{font-size:clamp(12.5px,3.7vw,16px)}
+ .st{grid-template-columns:56px minmax(0,1fr);column-gap:14px}
+ .st .ic{width:56px;height:56px;box-shadow:0 0 0 6px var(--bg)}
+ .st .ic svg{width:26px;height:26px}
+ .rail::before{left:calc(var(--gut) + 27px)}
+ .st h3{font-size:clamp(17px,5.2vw,22px)}
+ .stat{padding:22px 16px}
+ .stat:not(.medal) b{font-size:clamp(28px,8.6vw,44px);white-space:nowrap}
+ .stat span{font-size:14px}
+ .medal{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 16px}
+ .medal svg{width:40px;height:40px}
+ .medal p b{font-size:15px;margin-bottom:4px}
+ .slate-top{grid-template-columns:1fr}
+ .slate-top div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-right:0;border-bottom:1px solid rgba(238,241,255,.25)}
+ .slate-top div:last-child{border-bottom:0}
+ .slate-top small{margin:0;flex:none}
+ .slate-top b{text-align:right;min-width:0}
+}
+@media(max-width:700px){
+ .r3meta{grid-template-columns:minmax(0,1fr);right:calc(var(--gutr) + 70px);gap:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
+ .r3arr button{width:42px;height:42px;font-size:18px}
+ .r3head h2{font-size:clamp(24px,7.4vw,30px)}
+ .r3meta h3{font-size:clamp(16px,4.8vw,20px);margin:8px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .r3meta .tg{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+}
 </style>
 
 <!-- shared icons -->
@@ -976,7 +1005,7 @@ try{
   TH=ws.map((w,i)=>{const th=(acc+w/2)/R;acc+=w+gap;return th});
   cards.forEach((c,i)=>c.style.transform=`rotateY(${TH[i]}rad) translateZ(${R}px)`);
   const P=mob?Math.max(700,R*1.1):Math.max(1300,R*1.25);
-  stage.style.perspective=P+'px';ring.style.setProperty('--cy',mob?'50%':'53%');
+  stage.style.perspective=P+'px';ring.style.setProperty('--cy',mob?'52%':'53%');
   // background name: two huge outlined lines that slide in opposite directions with the reel
   const fs=Math.round((mob?.13:.21)*vh);nameEl.style.setProperty('--fs',fs+'px');
   const unit='ASHWIINII <b>SADAMTE</b>&nbsp;·&nbsp;';nameEl.innerHTML=`<div class="ln">${unit.repeat(8)}</div><div class="ln">${unit.repeat(8)}</div>`;
