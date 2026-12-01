@@ -1009,7 +1009,7 @@ try{
  const ready=()=>{layout();kick()};document.fonts&&document.fonts.ready.then(ready);
  addEventListener('resize',()=>{layout();kick()});
  if(window.gsap&&window.ScrollTrigger&&!reduce){gsap.registerPlugin(ScrollTrigger);
-  st=ScrollTrigger.create({trigger:pin,start:'top top',end:()=>'+='+Math.round(innerHeight*.42*(N-1)),pin:true,anticipatePin:1,invalidateOnRefresh:true,
+  st=ScrollTrigger.create({trigger:pin,start:'top top',end:()=>'+='+Math.round(innerHeight*.24*(N-1)),pin:true,anticipatePin:1,invalidateOnRefresh:true,
    snap:{snapTo:1/(N-1),duration:{min:.2,max:.6},delay:.08,ease:'power2.inOut'},onUpdate:s=>{prog=s.progress;kick()}});
  }
 })();
