@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ashwiinii Sadamte</title>
-<meta name="description" content="Ashwiinii Sadamte, Pune. AI videos and microdramas, plus print and digital visual design: packaging, brochures, social creatives, branding and UI. 21+ years of design.">
+<meta name="description" content="Ashwiinii Sadamte, Pune. AI videos and microdramas, plus print and digital visual design: marketing collateral, corporate identity, publications, packaging, signage, stall design, social creatives and UI. 21+ years of design.">
 <meta name="theme-color" content="#091034">
 <meta property="og:title" content="Ashwiinii Sadamte · AI Videos, Microdramas & Visual Design">
 <meta property="og:description" content="AI videos and microdramas, plus print and digital visual design. 21+ years of design, Pune.">
@@ -16,8 +16,8 @@
 <style>
 /* IDEA   a painter who makes films: a wide brush paints her film stills behind her portrait.
    TYPE   Rozha One (Indian Type Foundry poster face) + Mukta (Ek Type)
-   COLOUR unchanged from the first version: navy, royal blue, violet, lilac, ice */
-:root{color-scheme:dark;--bg:#091034;--bg2:#10164a;--panel:#131b55;--line:rgba(175,190,255,.24);--ink:#eef1ff;--mute:#b3bbe2;--blue:#4d7cff;--royal:#2f45e0;--violet:#9b6bff;--lilac:#d6c6ff;--ice:#a9d4ff;--wa:#25d366;
+   COLOUR navy leads; blue, violet, lilac and ice are kept soft so nothing glares */
+:root{color-scheme:dark;--bg:#091034;--bg2:#10164a;--panel:#131b55;--line:rgba(175,190,255,.24);--ink:#eef1ff;--mute:#b3bbe2;--blue:#6f8bd0;--royal:#2b3a86;--violet:#8d7cc9;--lilac:#d3cbea;--ice:#aecbe6;--wa:#25d366;
 --gl:max(4vw,18px,env(safe-area-inset-left,0px));--gr:max(4vw,18px,env(safe-area-inset-right,0px));
 --disp:"Rozha One","Bodoni 72","Didot",Georgia,serif;--text:"Mukta",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -153,7 +153,7 @@ nav li a:hover{text-decoration:underline;text-decoration-color:var(--violet);tex
 @media(max-width:900px){.cs .pic,.cs.tall .pic,.cs>div,.cs.tall>div,.cs:nth-child(2) .pic,.cs:nth-child(2)>div{grid-column:1/-1;order:0}.cs.tall .pic{width:min(100%,330px)}}
 
 /* design: royal blue field, works hung at different heights */
-.design{background:linear-gradient(180deg,#18216b,#1c2680)}
+.design{background:linear-gradient(180deg,#141c56,#172060)}
 .design .lede,.design small,.design .tabs button{color:#dfe4ff}.design .tabs button[aria-pressed=true]{color:#fff;border-color:var(--lilac)}.design .tx{text-decoration-color:var(--lilac)}
 .pr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px clamp(16px,2.4vw,40px);padding-bottom:56px}
 .pr a{text-decoration:none}.pr img{width:100%;height:auto;aspect-ratio:420/328;object-fit:cover}
@@ -199,7 +199,7 @@ nav li a:hover{text-decoration:underline;text-decoration-color:var(--violet);tex
 @media(max-width:760px){.kit dl div{grid-template-columns:minmax(0,1fr)}}
 
 /* contact: a letter with blanks */
-.contact{background:linear-gradient(180deg,#1b2580,var(--royal))}
+.contact{background:linear-gradient(180deg,#141c56,#212d72)}
 .letter{font:400 clamp(25px,3vw,46px)/1.5 var(--disp);max-width:22em}
 .letter input,.letter select,.letter textarea{font:inherit;line-height:1.2;color:#fff;background:none;border:0;border-bottom:3px solid var(--lilac);border-radius:0;padding:0 .1em;max-width:100%;field-sizing:content;min-width:4.4em;vertical-align:baseline}
 .letter ::placeholder{color:#cdd3ff;opacity:1}
@@ -220,6 +220,29 @@ footer p{color:var(--mute);font-size:16px}
 .fab{position:fixed;z-index:50;right:calc(var(--gr) - 4px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#0a1040;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .past .fab{opacity:1;visibility:visible}.fab svg{width:29px;height:29px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.two h3,.wall h3,.pr h3,.nums .md strong,.fold .v,.fold .d strong,.kit .two h3,.pd h4,.strip h3{font-family:var(--text);font-weight:600;letter-spacing:-.005em}
+.two h3{font-size:clamp(23px,2vw,31px);line-height:1.2}.wall h3,.pr h3{font-size:19px;line-height:1.25}.nums .md strong{font-size:22px}.fold .v{font-size:21px}.fold .d strong{font-size:clamp(25px,2.2vw,34px);line-height:1.15}.strip h3{font-size:21px}
+.letter{font-family:var(--text);font-weight:500;font-size:clamp(23px,2.5vw,38px);line-height:1.65}
+.btn,nav li .cta{border-radius:4px}
+/* print design */
+.pd{margin-top:clamp(56px,6vw,96px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:28px 5vw}
+.pd h3{font-size:clamp(32px,3.4vw,52px)}.pd>div p{color:var(--mute);margin-top:14px;max-width:34ch}
+.pd ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3vw}
+.pd li{border-top:1px solid var(--line);padding:20px 0 26px}.pd h4{font-size:21px;line-height:1.3;margin:0 0 6px}.pd li p{color:var(--mute)}
+@media(max-width:900px){.pd{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pd ul{grid-template-columns:minmax(0,1fr)}}
+/* motion: classes are added by script only, so the page is complete without it */
+.rise{opacity:0;transform:translateY(26px)}.wipe{clip-path:inset(0 100% 0 0)}.line{clip-path:inset(-5% 0 105% 0);transform:translateY(.45em)}
+.rise,.wipe,.line{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1),clip-path 1.1s cubic-bezier(.65,0,.2,1);transition-delay:var(--d,0s)}
+.rise.in{opacity:1;transform:none}.wipe.in{clip-path:inset(0)}.line.in{clip-path:inset(-5% -2% -15% 0);transform:none}
+.enter .hero h1{animation:up 1.1s cubic-bezier(.2,.7,.2,1) both .15s}.enter .say{animation:up 1s cubic-bezier(.2,.7,.2,1) both .5s}.enter .go{animation:up 1s cubic-bezier(.2,.7,.2,1) both .65s}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+.tx{text-decoration:none;background:linear-gradient(var(--violet),var(--violet)) 0 calc(100% - 8px)/100% 1px no-repeat;transition:background-size .45s cubic-bezier(.2,.7,.2,1)}
+.tx:hover{background-size:0 1px;background-position:100% calc(100% - 8px)}
+.btn{transition:background .25s,transform .25s}.btn:hover{transform:translateY(-2px)}
+.cs .pic img,.cs .pic video,.pr img{transition:scale .9s cubic-bezier(.2,.7,.2,1)}.cs .pic:hover img,.cs .pic:hover video{scale:1.03}
+.pr .im{overflow:hidden}.pr a:hover img{scale:1.04}
+@media(prefers-reduced-motion:reduce){.enter .hero>*{animation:none!important}}
 </style>
 </head>
 <body>
@@ -264,6 +287,17 @@ footer p{color:var(--mute);font-size:16px}
 <section id="services">
  <div class="top"><h2>What I can make for you</h2><p class="lede">One person can make the film and design everything around it.</p></div>
  <div class="two" id="svc"></div>
+ <div class="pd" id="print">
+  <div><h3>Print design</h3><p>From a business card to a stall you can walk into, designed as one family and prepared for press.</p></div>
+  <ul>
+   <li><h4>Marketing &amp; promotional collateral</h4><p>Brochures, flyers, leaflets, posters and catalogues.</p></li>
+   <li><h4>Stationery &amp; corporate identity</h4><p>Logos, business cards, letterheads, envelopes and folders.</p></li>
+   <li><h4>Publications</h4><p>Reports, booklets, magazines and newsletters.</p></li>
+   <li><h4>Packaging &amp; labels</h4><p>Cartons, tubes, pouches, jars and product labels.</p></li>
+   <li><h4>Signage</h4><p>Shop boards, wayfinding, and indoor and outdoor signs.</p></li>
+   <li><h4>Stall, booth &amp; large-format graphics</h4><p>Exhibition stalls, backdrops, banners, standees and hoardings.</p></li>
+  </ul>
+ </div>
 </section>
 
 <section id="work">
@@ -324,7 +358,7 @@ footer p{color:var(--mute);font-size:16px}
   <div class="letter">
    Hi Ashwiinii, I'm <label class="sr" for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="your name" size="9" required>
    and my brand or project is <label class="sr" for="f-brand">Brand or project</label><input id="f-brand" name="brand" placeholder="its name" size="8">.
-   I need <label class="sr" for="f-type">What do you need?</label><select id="f-type" name="type"><option>AI video or ad</option><option>Microdrama or short film</option><option>Fashion or jewelry visuals</option><option>Print design</option><option>Social and digital design</option><option>Logo and branding</option><option>Pitch deck or report</option><option>UI/UX design</option><option>Video editing and motion</option><option>Something else</option></select>,
+   I need <label class="sr" for="f-type">What do you need?</label><select id="f-type" name="type"><option>AI video or ad</option><option>Microdrama or short film</option><option>Fashion or jewelry visuals</option><option>Print design</option><option>Packaging and labels</option><option>Signage, stall or large format</option><option>Social and digital design</option><option>Logo and branding</option><option>Pitch deck or report</option><option>UI/UX design</option><option>Video editing and motion</option><option>Something else</option></select>,
    timeline: <label class="sr" for="f-when">When do you need it?</label><select id="f-when" name="when"><option>This week</option><option>Within 2 weeks</option><option selected>This month</option><option>Flexible</option></select>.
    My budget is around <label class="sr" for="f-budget">Budget, optional</label><input id="f-budget" name="budget" placeholder="optional" size="8">.
    Here's the idea: <label class="sr" for="f-msg">The idea</label><textarea id="f-msg" name="msg" rows="2" placeholder="a 20-second perfume reel, moody and luxurious"></textarea>
@@ -482,7 +516,7 @@ const FIRST=10,LEAD=['Luxury jewelry film','Luxury watch ad','Kya Sahi Kya Galat
 const rank=w=>{const i=LEAD.indexOf(w.t);return i<0?99:i};work.sort((a,b)=>rank(a)-rank(b));
 const proof=w=>/K (views|likes)/.test(w.stat)?`<small>${esc(w.stat)} on ${PLAT[w.p]}</small>`:'';
 $('#wall').innerHTML=work.map((w,i)=>`<a class="${i<FIRST?'':'xtra'}" data-k="${w.k}" data-v="${clip[w.t]||''}" href="${esc(w.u)}" ${EXT}><div class="f"><img src="${esc(w.img)}" alt="" loading="lazy"></div><h3>${esc(w.t)}</h3><small>${esc(w.tag)}</small>${proof(w)}</a>`).join('');
-$('#prints').innerHTML=BE.map(([id,t,tag,k,d])=>`<a data-k="${k}" href="https://www.behance.net/gallery/${id}/${BESLUG[id]||''}" ${EXT}><img src="thumbs/be-${id}.webp" alt="" width="420" height="328" loading="lazy"><h3>${esc(t)}</h3><small>${esc(d)}</small></a>`).join('');
+$('#prints').innerHTML=BE.map(([id,t,tag,k,d])=>`<a data-k="${k}" href="https://www.behance.net/gallery/${id}/${BESLUG[id]||''}" ${EXT}><div class="im"><img src="thumbs/be-${id}.webp" alt="" width="420" height="328" loading="lazy"></div><h3>${esc(t)}</h3><small>${esc(d)}</small></a>`).join('');
 $('#more').textContent=`Show all ${work.length} videos`;
 $('#more').onclick=()=>{$('#wall').classList.add('all');$('#more').remove()};
 $$('.tabs').forEach(tb=>{const box=$('#'+tb.dataset.for),as=[...box.children],bs=[...tb.children];
@@ -495,7 +529,7 @@ if(matchMedia('(hover:hover)').matches&&!reduce)$$('#wall a').forEach(a=>{if(!a.
  a.addEventListener('mouseleave',()=>{v.remove();v=null})});
 $('#cslist').innerHTML=CS.map(c=>{const w=work.find(x=>x.t===c.n),it=ITEMS.find(x=>x.t===c.n);return `<article class="cs ${it.ar<1?'tall':''}"><a class="pic" style="--ar:${it.ar}" href="${esc(w.u)}" ${EXT} aria-label="Watch ${esc(c.n)}"><img src="${it.v}.jpg" alt="" loading="lazy"><video data-src="${it.v}.mp4" muted loop playsinline preload="none"></video></a>
  <div><h3>${esc(c.n)}</h3><p class="k">${esc(c.k)}</p><dl><div><dt>My brief</dt><dd>${esc(c.b)}</dd></div><div><dt>Process</dt><dd>${esc(c.p)}<i>${c.t.map(esc).join(', ')}</i></dd></div><div><dt>Outcome</dt><dd>${esc(c.o)}</dd></div></dl><a class="tx" href="${esc(w.u)}" ${EXT}>Watch it</a></div></article>`}).join('');
-const SHADE=['#10164a','#131b55','#172064','#1b2674','#202c88','#26349f','#2c3cb8'].map(c=>[c,'#eef1ff']);
+const SHADE=['#10164a','#121a50','#151e58','#182261','#1b276b','#1f2c76','#243282'].map(c=>[c,'#eef1ff']);
 $('#fold').innerHTML=stages.map((s,i)=>`<button aria-expanded="${i===0}" style="--b:${SHADE[i][0]};--c:${SHADE[i][1]}"><b>${i+1}</b><span class="v">${esc(s.t)}</span><span class="d"><strong>${esc(s.t)}</strong>${esc(s.d)}<em>${s.tools.join(', ')}</em></span></button>`).join('');
 const pans=$$('#fold button'),open=b=>pans.forEach(p=>p.setAttribute('aria-expanded',p===b));
 pans.forEach(b=>{b.onclick=()=>open(b);b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&innerWidth>900)open(b)})});
@@ -534,6 +568,29 @@ const near=()=>{if(!reelOn)return;let b=0,d=1e9;rows.forEach((r,i)=>{const q=r.g
 const onScroll=()=>{const y=scrollY;nav.classList.toggle('solid',y>innerHeight*.6);document.documentElement.classList.toggle('past',y>innerHeight*.7);near()};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',fit);onScroll();
 
+/* ---------- motion: headings lift in, pictures wipe in like a brush stroke, text rises ---------- */
+if(!reduce&&'IntersectionObserver' in window){
+ document.documentElement.classList.add('enter');
+ const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ const add=(sel,cls,step=0,cols=1)=>$$(sel).forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add(cls);if(step)el.style.setProperty('--d',(i%cols)*step+'s');seen.observe(el)});
+ add('section h2,.pd h3','line');
+ add('.wall .f','wipe',.09,innerWidth>1100?5:innerWidth>620?3:2);
+ add('.pr .im','wipe',.1,innerWidth>1000?4:2);
+ add('.cs .pic','wipe');
+ add('.top .lede,.tabs,.cs>div,.txt p,.nums .md,.two li,.yrs li,.reach>*,.letter,.send,.pd>div p','rise');
+ add('.proof>div','rise',.1,4);
+ add('.pd li','rise',.1,2);
+ add('.fold','wipe');
+ /* counted facts run up once */
+ $$('.proof b').forEach(b=>{const m=b.textContent.match(/^([0-9]+)(.*)$/);if(!m)return;
+  const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();
+   const run=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1300));b.textContent=Math.round(m[1]*(1-Math.pow(1-k,3)))+m[2];if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)});
+  o.observe(b)});
+ /* portrait and name drift apart slightly as the hero leaves */
+ const ph=$('.me-photo'),nm=$('.hero h1');
+ addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight*1.1&&innerWidth>900){ph.style.transform=`translateY(${y*.12}px)`;nm.style.translate=`0 ${y*-.06}px`}},{passive:true});
+}
+
 /* ---------- contact letter ---------- */
 const val=id=>$('#'+id).value.trim();
 const compose=()=>[`Hi Ashwiinii, I'm ${val('f-name')||'reaching out'} from your portfolio.`,`Project: ${val('f-brand')||'(not named yet)'}`,`Need: ${val('f-type')}`,`Timeline: ${val('f-when')}`,...(val('f-budget')?[`Budget: ${val('f-budget')}`]:[]),...(val('f-msg')?[`Idea: ${val('f-msg')}`]:[])].join('\n');
@@ -548,7 +605,7 @@ $('#letter').addEventListener('submit',e=>{e.preventDefault();const n=$('#f-name
 /* ---------- the brush ----------
    A flat brush is a row of bristles held at a fixed angle. Each bristle has its own
    colour, load of paint and dry spots, so a stroke frays the way a real one does. */
-const PIG=[[47,69,224],[77,124,255],[155,107,255],[112,84,240],[214,198,255]];
+const PIG=[[43,58,134],[88,112,184],[126,110,186],[80,74,150],[190,182,220]];
 const brush=(n,seed)=>{let s=seed;const r=()=>(s=s*16807%2147483647)/2147483647;
  const knots=Array.from({length:9},()=>PIG[Math.min(4,Math.floor(r()*4.15))]),wet=Array.from({length:22},r),mix=(a,b,k)=>a+(b-a)*k;
  return Array.from({length:n},(_,i)=>{const u=i/(n-1),o=u-.5,edge=Math.abs(o)*2,k=u*7.99,a=knots[k|0],b=knots[(k|0)+1],f=k%1,l=(r()-.5)*44,q=u*20.99,load=mix(wet[q|0],wet[(q|0)+1],q%1);
