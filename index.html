@@ -644,10 +644,10 @@ h1,h2,h3,.medal p b,.stat b{overflow-wrap:break-word}
 
 <a class="fab" href="https://wa.me/917798700859?text=Hi%20Ashwiinii%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="lib/three-r128.min.js"></script>
+<script src="lib/gsap-3.12.5.min.js"></script>
+<script src="lib/ScrollTrigger-3.12.5.min.js"></script>
+<script src="lib/lenis-1.1.13.min.js"></script>
 <script>
 {
 const PHONE='917798700859', EMAIL='ashwiiniisadamte@gmail.com';
@@ -887,17 +887,48 @@ try{
  }else{$$('[data-count]').forEach(el=>el.textContent=el.dataset.count+'+')}
 }catch(e){$$('[data-count]').forEach(el=>el.textContent=el.dataset.count+'+')}
 
-/* ---------- hero: particle lens iris (Three.js) ---------- */
+/* ---------- hero: particle lens iris ---------- */
+/* same iris drawn on a plain 2D canvas, for browsers where WebGL is off */
+function iris2d(){
+ const old=$('#gl'),canvas=old.cloneNode();old.replaceWith(canvas);
+ const g=canvas.getContext('2d');if(!g)return;
+ const TAU=Math.PI*2,N=innerWidth<700?2000:3800,cols=['#7f9be0','#9a88d6','#c6dcf4'],P=[];
+ for(let i=0;i<N;i++){
+  const u=Math.random(),r=Math.random();let k,a=Math.random()*TAU,t=Math.random();
+  if(u<.2)k=0;else if(u<.62){k=1;a=Math.floor(Math.random()*7)/7*TAU+(Math.random()-.5)*.03;t=Math.pow(t,.8)}else if(u<.84)k=2;else k=3;
+  const sa=Math.random()*TAU,sr=1.5+Math.random()*2;
+  P.push({k,a,t,r,x:Math.cos(sa)*sr,y:Math.sin(sa)*sr,c:cols[Math.floor(Math.random()*3)],o:[.75,.95-t*.35,.4,.6][k]});
+ }
+ let w=0,h=0,cx=0,cy=0,R=0,d=1;
+ const size=()=>{d=Math.min(devicePixelRatio||1,1.5);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=w*d;canvas.height=h*d;
+  if(w<700){cx=w*.5;cy=h*.3;R=Math.min(w*.42,h*.31)}else{cx=w*.7;cy=h*.46;R=Math.min(h*.42,w*.24)}if(reduce)draw()};
+ let T=0,prog=reduce?1:0,open=.36,scat=0,last=0,vis=true;const m={x:-9,y:-9};
+ const draw=()=>{g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.globalCompositeOperation='lighter';
+  for(const q of P){const {k,a,t,r}=q;let rr,th;
+   if(k===0){rr=1.02+r*.1;th=a+T*.04}else if(k===1){rr=open+(.99-open)*t;th=a+t*1.35+T*.03+(.6-open)*1.6}
+   else if(k===2){rr=open+.02+(.96-open)*t;th=a-T*.015}else{rr=open*.9*Math.sqrt(t);th=a+T*.25*(r+.3)}
+   th+=T*.02;let e=Math.max(0,Math.min(1,prog*1.4-r*.4));e=e*e*(3-2*e);
+   let x=q.x+(Math.cos(th)*rr-q.x)*e+q.x*scat*.5,y=q.y+(Math.sin(th)*rr-q.y)*e+q.y*scat*.5;
+   const dx=x-m.x,dy=y-m.y,l=Math.hypot(dx,dy)+1e-4;if(l<.38){x+=dx/l*(.38-l)*.55;y+=dy/l*(.38-l)*.55}
+   const z=1+r*1.3;g.globalAlpha=q.o*(1-Math.min(1,scat)*.5);g.fillStyle=q.c;g.fillRect(cx+x*R-z/2,cy-y*R-z/2,z,z)}};
+ new ResizeObserver(size).observe(canvas);size();
+ document.documentElement.classList.add('has-gl');
+ if(reduce)return;
+ addEventListener('pointermove',e=>{const b=canvas.getBoundingClientRect();m.x=(e.clientX-b.left-cx)/R;m.y=-(e.clientY-b.top-cy)/R});
+ new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(canvas);
+ const loop=n=>{requestAnimationFrame(loop);const dt=Math.min((n-last)/1000||0,.05);last=n;if(!vis)return;
+  T+=dt;prog=Math.min(1,prog+dt*.45);open+=((.36-heroP*.3+Math.sin(T*.5)*.03)-open)*.08;scat+=((heroP>.55?(heroP-.55)*2.2:0)-scat)*.1;draw()};
+ requestAnimationFrame(loop);
+}
 try{
  const canvas=$('#gl');
- const lowEnd=(navigator.hardwareConcurrency||4)<4;
- if(!window.THREE||lowEnd) throw 0;
+ if(!window.THREE) throw 0;
  const renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:true,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
  const scene=new THREE.Scene();
  const cam=new THREE.PerspectiveCamera(40,1,.1,50);cam.position.z=4.2;
- const small=innerWidth<700;
- const N=small?5200:11000,BL=7;
+ const small=innerWidth<700,lowEnd=(navigator.hardwareConcurrency||4)<4;
+ const N=small||lowEnd?5200:11000,BL=7;
  const data=new Float32Array(N*4),start=new Float32Array(N*3),pos=new Float32Array(N*3);
  let s=1234567;const rnd=()=>(s=s*16807%2147483647)/2147483647;
  for(let i=0;i<N;i++){
@@ -914,7 +945,7 @@ try{
  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
  geo.setAttribute('aData',new THREE.BufferAttribute(data,4));
  geo.setAttribute('aStart',new THREE.BufferAttribute(start,3));
- const uni={uTime:{value:0},uOpen:{value:.34},uProg:{value:0},uScatter:{value:0},uMouse:{value:new THREE.Vector2(9,9)},uPx:{value:renderer.getPixelRatio()},uSize:{value:small?9:8}};
+ const uni={uTime:{value:0},uOpen:{value:.34},uProg:{value:0},uScatter:{value:0},uMouse:{value:new THREE.Vector2(9,9)},uPx:{value:renderer.getPixelRatio()},uSize:{value:small?10:10.5}};
  const mat=new THREE.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
  vertexShader:`attribute vec4 aData;attribute vec3 aStart;uniform float uTime,uOpen,uProg,uScatter,uPx,uSize;uniform vec2 uMouse;varying float vTone;varying float vA;
  void main(){float type=aData.x,a=aData.y,t=aData.z,r=aData.w;vec3 p;float A=1.;
@@ -931,9 +962,9 @@ try{
  vTone=clamp(.5+.5*sin(a*1.+t*2.+uTime*.2),0.,1.)*(type<.5?.4:1.);vA=A*(1.-uScatter*.5);}`,
  fragmentShader:`varying float vTone;varying float vA;
  void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;float g=smoothstep(.5,0.,d);
- vec3 blue=vec3(.42,.53,.82),vio=vec3(.52,.45,.77),ice=vec3(.70,.81,.92);
+ vec3 blue=vec3(.50,.62,.90),vio=vec3(.61,.54,.86),ice=vec3(.80,.89,.98);
  vec3 col=mix(blue,vio,vTone);col=mix(col,ice,smoothstep(.6,1.,vTone)*.5);
- gl_FragColor=vec4(col*1.15,g*vA);}`});
+ gl_FragColor=vec4(col*1.3,g*min(1.,vA*1.25));}`});
  const pts=new THREE.Points(geo,mat);
  const grp=new THREE.Group();grp.add(pts);scene.add(grp);
  const size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
@@ -948,9 +979,10 @@ try{
   const nx=(e.clientX-r.left)/r.width*2-1,ny=-((e.clientY-r.top)/r.height)*2+1;tgt.x=nx;tgt.y=ny;
   ray.setFromCamera({x:nx,y:ny},cam);if(ray.ray.intersectPlane(plane,hit)){grp.worldToLocal(hit);mouse.set(hit.x,hit.y)}});
  canvas.parentElement.addEventListener('pointerleave',()=>mouse.set(9,9));
- let vis=true;new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(canvas);
+ let vis=true,lost=false;new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(canvas);
+ canvas.addEventListener('webglcontextlost',()=>{if(!lost){lost=true;iris2d()}});
  const clock=new THREE.Clock();let prog=reduce?1:0;
- const loop=()=>{requestAnimationFrame(loop);if(!vis)return;
+ const loop=()=>{if(lost)return;requestAnimationFrame(loop);if(!vis)return;
   const dt=Math.min(clock.getDelta(),.05);uni.uTime.value+=reduce?0:dt;
   prog=Math.min(1,prog+dt*.45);uni.uProg.value=prog;
   const breathe=reduce?0:Math.sin(uni.uTime.value*.5)*.03;
@@ -961,7 +993,7 @@ try{
   grp.rotation.z=uni.uTime.value*.02;
   renderer.render(scene,cam)};
  loop();
-}catch(e){/* CSS iris fallback stays visible */}
+}catch(e){try{iris2d()}catch(_){/* CSS iris fallback stays visible */}}
 
 
 /* ---------- case studies ---------- */
